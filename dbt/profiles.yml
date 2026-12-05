@@ -1,0 +1,10 @@
+gitpulse:
+  target: local
+  outputs:
+    local:
+      type: duckdb
+      path: "{{ env_var('GITPULSE_LAKE_PATH', '../lake') }}/gold/gitpulse.duckdb"
+      threads: 4
+      settings:
+        memory_limit: "{{ env_var('GITPULSE_DUCKDB_MEMORY', '4GB') }}"
+        preserve_insertion_order: false

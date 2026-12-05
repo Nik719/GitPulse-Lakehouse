@@ -1,0 +1,23 @@
+version: 2
+
+models:
+  - name: int_repo_languages
+    description: Best known primary language per repo (GitHub API, else PR payloads).
+    columns:
+      - name: repo_name
+        data_tests: [unique, not_null]
+      - name: language
+        data_tests: [not_null]
+
+  - name: int_actor_locations
+    description: Profile location mapped to India / city / state via regex seed patterns.
+    columns:
+      - name: actor_login
+        data_tests: [unique, not_null]
+
+  - name: int_repo_daily_activity
+    description: Repo x day activity counts; the base for growth and health marts.
+    data_tests:
+      - dbt_utils_free_unique_combination:
+          arguments:
+            columns: [repo_name, event_date]

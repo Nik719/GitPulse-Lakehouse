@@ -1,0 +1,10 @@
+data/
+lake/
+dbt/target/
+dbt/logs/
+.venv/
+venv/
+.git/
+__pycache__/
+.pytest_cache/
+.env

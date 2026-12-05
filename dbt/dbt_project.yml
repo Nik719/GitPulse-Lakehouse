@@ -1,0 +1,33 @@
+name: gitpulse
+version: "1.0.0"
+config-version: 2
+profile: gitpulse
+
+model-paths: ["models"]
+seed-paths: ["seeds"]
+macro-paths: ["macros"]
+test-paths: ["tests"]
+target-path: "target"
+clean-targets: ["target", "dbt_packages"]
+
+vars:
+  # Repos need at least this many stars in the window to rank as "fastest growing".
+  min_stars_for_growth: 20
+  # Minimum number of events before a language shows up in the India ranking.
+  min_events_per_language: 50
+
+models:
+  gitpulse:
+    staging:
+      +materialized: view
+      +schema: staging
+    intermediate:
+      +materialized: table
+      +schema: intermediate
+    marts:
+      +materialized: table
+      +schema: marts
+
+seeds:
+  gitpulse:
+    +schema: reference

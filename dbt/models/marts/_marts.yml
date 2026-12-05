@@ -1,0 +1,53 @@
+version: 2
+
+models:
+  - name: mart_fastest_growing_repos
+    description: >
+      Answers "which repositories are growing fastest?". Compares stars gained in the second half
+      of the loaded period with the first half; growth_score blends relative and absolute growth.
+    columns:
+      - name: repo_name
+        data_tests: [unique, not_null]
+      - name: growth_rank
+        data_tests: [unique, not_null]
+      - name: stars_total
+        data_tests: [not_null]
+
+  - name: mart_language_activity_india
+    description: >
+      Answers "what are the most active languages in India?". Human activity by developers whose
+      GitHub profile location maps to India, with each language's India share vs. world share.
+    columns:
+      - name: language
+        data_tests: [unique, not_null]
+      - name: activity_rank
+        data_tests: [unique, not_null]
+
+  - name: mart_language_trends
+    description: Weekly events, developers and stars per language (worldwide).
+
+  - name: mart_repo_health
+    description: Repo scorecard with PR merge rate, issue close ratio, bot share and a bus-factor band.
+    columns:
+      - name: repo_name
+        data_tests: [unique, not_null]
+      - name: bus_factor_band
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [healthy, concentrated, single-maintainer]
+
+  - name: mart_daily_activity
+    description: Daily events, actors and repos by event type.
+
+  - name: mart_top_contributors
+    description: Top 1,000 human contributors by event count.
+    columns:
+      - name: actor_login
+        data_tests: [unique]
+
+  - name: mart_activity_heatmap
+    description: Events by weekday and UTC hour.
+
+  - name: mart_pipeline_performance
+    description: Processing time, throughput and output size of every pipeline stage per run.

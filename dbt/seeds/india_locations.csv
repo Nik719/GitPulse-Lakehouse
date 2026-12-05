@@ -1,0 +1,47 @@
+pattern,place,state
+\bindia\b,India,
+\bbharat\b,India,
+\bbengaluru\b,Bengaluru,Karnataka
+\bbangalore\b,Bengaluru,Karnataka
+\bmysuru\b,Mysuru,Karnataka
+\bmysore\b,Mysuru,Karnataka
+\bmangalore\b,Mangaluru,Karnataka
+\bkarnataka\b,,Karnataka
+\bmumbai\b,Mumbai,Maharashtra
+\bbombay\b,Mumbai,Maharashtra
+\bpune\b,Pune,Maharashtra
+\bnagpur\b,Nagpur,Maharashtra
+\bmaharashtra\b,,Maharashtra
+\bnew delhi\b,Delhi,Delhi
+\bdelhi\b,Delhi,Delhi
+\bnoida\b,Noida,Uttar Pradesh
+\bgurgaon\b,Gurugram,Haryana
+\bgurugram\b,Gurugram,Haryana
+\bhyderabad\b,Hyderabad,Telangana
+\btelangana\b,,Telangana
+\bchennai\b,Chennai,Tamil Nadu
+\bcoimbatore\b,Coimbatore,Tamil Nadu
+\btamil nadu\b,,Tamil Nadu
+\bkolkata\b,Kolkata,West Bengal
+\bcalcutta\b,Kolkata,West Bengal
+\bwest bengal\b,,West Bengal
+\bahmedabad\b,Ahmedabad,Gujarat
+\bsurat\b,Surat,Gujarat
+\bvadodara\b,Vadodara,Gujarat
+\bgujarat\b,,Gujarat
+\bjaipur\b,Jaipur,Rajasthan
+\brajasthan\b,,Rajasthan
+\bkochi\b,Kochi,Kerala
+\bcochin\b,Kochi,Kerala
+\bthiruvananthapuram\b,Thiruvananthapuram,Kerala
+\btrivandrum\b,Thiruvananthapuram,Kerala
+\bkerala\b,,Kerala
+\bindore\b,Indore,Madhya Pradesh
+\bbhopal\b,Bhopal,Madhya Pradesh
+\blucknow\b,Lucknow,Uttar Pradesh
+\buttar pradesh\b,,Uttar Pradesh
+\bchandigarh\b,Chandigarh,Chandigarh
+\bvisakhapatnam\b,Visakhapatnam,Andhra Pradesh
+\bandhra pradesh\b,,Andhra Pradesh
+\bbhubaneswar\b,Bhubaneswar,Odisha
+\bpatna\b,Patna,Bihar

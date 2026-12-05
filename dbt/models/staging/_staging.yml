@@ -1,0 +1,43 @@
+version: 2
+
+models:
+  - name: stg_events
+    description: >
+      Clean, flattened GitHub events from the silver layer (one row per event).
+      Partitioned on disk by event_date and event_type.
+    columns:
+      - name: event_id
+        description: GH Archive event id (unique after silver deduplication).
+        data_tests: [not_null]
+      - name: event_type
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [PushEvent, CreateEvent, DeleteEvent, PullRequestEvent, PullRequestReviewEvent,
+                         PullRequestReviewCommentEvent, PullRequestReviewThreadEvent, IssuesEvent,
+                         IssueCommentEvent, WatchEvent, ForkEvent, ReleaseEvent, GollumEvent, MemberEvent,
+                         PublicEvent, CommitCommentEvent, DiscussionEvent, SponsorshipEvent]
+              config:
+                severity: warn
+      - name: event_date
+        data_tests: [not_null]
+      - name: repo_name
+        data_tests: [not_null]
+      - name: actor_login
+        data_tests: [not_null]
+
+  - name: stg_actor_profiles
+    description: GitHub user profiles fetched by the enrichment step (or the sample generator).
+    columns:
+      - name: actor_login
+        data_tests: [unique, not_null]
+
+  - name: stg_repo_metadata
+    description: Repository metadata fetched from the GitHub API.
+    columns:
+      - name: repo_name
+        data_tests: [unique, not_null]
+
+  - name: stg_pipeline_runs
+    description: Run metrics (timings, row counts, bytes) appended by each PySpark stage.

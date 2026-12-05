@@ -1,0 +1,20 @@
+# Usage:
+#   docker compose build
+#   docker compose run --rm gitpulse run-all --sample            # offline demo (~4.6M events)
+#   docker compose run --rm gitpulse run-all --month 2025-01     # a real month of GH Archive
+#   docker compose run --rm gitpulse report
+services:
+  gitpulse:
+    build: .
+    image: gitpulse-lakehouse:latest
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      GITPULSE_SPARK_DRIVER_MEMORY: ${GITPULSE_SPARK_DRIVER_MEMORY:-6g}
+      GITPULSE_DUCKDB_MEMORY: ${GITPULSE_DUCKDB_MEMORY:-4GB}
+    volumes:
+      - ./data:/app/data      # raw GH Archive downloads
+      - ./lake:/app/lake      # bronze / silver / gold / metrics
+      - ./docs:/app/docs      # benchmark report is written here
+    command: ["--help"]
